@@ -1,23 +1,36 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
+# ── Node / Frontend ───────────────────────────
+node_modules/
+dist/
+build/
+.pnp
 .pnp.js
-
-# testing
-/coverage
-
-# production
-/build
-
-# misc
-.DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
+coverage/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# ── Python / Backend ──────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+*.so
+.Python
+backend/venv/
+backend/.venv/
+backend/temp/
+
+# ── Environment variables (API keys!) ─────────
+.env
+backend/.env
+# Şablonları git'e ekle (anahtarlar olmadan)
+!.env.example
+!backend/.env.example
+
+# ── Misc ──────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI EdTech Platform - Proje Sunumu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#f0f4ff',
+              100: '#dde8ff',
+              200: '#c3d4ff',
+              300: '#9db7ff',
+              400: '#7491ff',
+              500: '#5166ff',
+              600: '#3d42f5',
+              700: '#3232d8',
+              800: '#2a2baf',
+              900: '#282a8a',
+              950: '#191a57',
+            },
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 8s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out infinite 3s',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+              '50%': { transform: 'translateY(-15px) scale(1.05)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0a0b1a;
+      overflow: hidden;
+      user-select: none;
+    }
+    
+    /* Radial glowing backdrops */
+    .glow-bg {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(61, 66, 245, 0.15) 0%, rgba(168, 85, 247, 0.05) 50%, rgba(0,0,0,0) 100%);
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    /* Glassmorphism style */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    
+    .glass-panel-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-panel-hover:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(97, 102, 255, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px -10px rgba(61, 66, 245, 0.15);
+    }
+
+    /* Slide transition animations */
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.97) translateY(10px);
+      transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                  transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                  visibility 0.6s;
+      z-index: 10;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+      z-index: 20;
+    }
+
+    /* Custom Scrollbar for Lecture Tab Accordion */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(61, 66, 245, 0.3);
+      border-radius: 2px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(61, 66, 245, 0.6);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-100 min-h-screen relative flex items-center justify-center">
+
+  <!-- Glowing Background Orbs -->
+  <div class="glow-bg top-[-10%] left-[-10%] animate-pulse-slow"></div>
+  <div class="glow-bg bottom-[-20%] right-[-10%] animate-pulse-slow" style="animation-delay: 2s; background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(61, 66, 245, 0.04) 50%, rgba(0,0,0,0) 100%);"></div>
+  <div class="glow-bg top-[40%] left-[60%] w-[400px] h-[400px]" style="background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(0,0,0,0) 70%);"></div>
+
+  <!-- MAIN SLIDES CONTAINER -->
+  <div class="w-full h-screen relative flex items-center justify-center px-6 md:px-12 lg:px-24 py-8">
+
+    <!-- ==================== SLIDE 1: GİRİŞ (TITLE SLIDE) ==================== -->
+    <div class="slide active flex flex-col justify-between" id="slide-1">
+      <!-- Slide Top Indicator -->
+      <div class="flex justify-between items-center w-full pt-4">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-600 to-purple-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+            <i class="fa-solid fa-graduation-cap text-lg text-white"></i>
+          </div>
+          <span class="font-outfit font-bold tracking-wide text-lg text-white">AI <span class="bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">EdTech</span></span>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Proje Sunumu</span>
+      </div>
+
+      <!-- Main Title Content -->
+      <div class="flex flex-col items-center text-center my-auto max-w-4xl mx-auto space-y-8">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-sm font-semibold tracking-wide animate-float">
+          <span class="w-2 h-2 rounded-full bg-brand-400 animate-ping"></span>
+          Yapay Zeka Destekli Yeni Nesil Eğitim Platformu
+        </div>
+
+        <h1 class="font-outfit text-5xl md:text-7xl font-extrabold tracking-tight leading-tight">
+          Video ve Ses İçeriklerini <br>
+          <span class="bg-gradient-to-r from-brand-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
+            Akıllı Eğitime Dönüştürün
+          </span>
+        </h1>
+
+        <p class="text-slate-400 text-lg md:text-xl max-w-2xl font-light leading-relaxed">
+          Uzun ders videolarını ve ses kayıtlarını saniyeler içinde yapay zeka ile analiz ederek 
+          <strong>özetler</strong>, <strong>yapılandırılmış konu anlatımları</strong> ve <strong>interaktif testler</strong> hazırlayan tam yığın (full-stack) platform.
+        </p>
+
+        <!-- Tech badges -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+          <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium flex items-center gap-2 hover:bg-white/10 transition-colors">
+            <i class="fa-brands fa-react text-sky-400"></i> React 18
+          </span>
+          <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium flex items-center gap-2 hover:bg-white/10 transition-colors">
+            <i class="fa-solid fa-bolt text-yellow-400"></i> FastAPI
+          </span>
+          <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium flex items-center gap-2 hover:bg-white/10 transition-colors">
+            <i class="fa-solid fa-microphone text-emerald-400"></i> Whisper STT
+          </span>
+          <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium flex items-center gap-2 hover:bg-white/10 transition-colors">
+            <i class="fa-solid fa-brain text-purple-400"></i> GPT-4o mini
+          </span>
+          <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/5 text-sm font-medium flex items-center gap-2 hover:bg-white/10 transition-colors">
+            <i class="fa-solid fa-wind text-teal-400"></i> Tailwind CSS
+          </span>
+        </div>
+
+        <button onclick="changeSlide(1)" class="mt-8 px-8 py-4 bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-semibold rounded-2xl transition-all duration-300 shadow-xl shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-1 active:translate-y-0 flex items-center gap-3 group">
+          Sunumu Başlat
+          <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+        </button>
+      </div>
+
+      <!-- Slide Footer info -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>Geliştirici: AI Developer Team</span>
+        <span>Yön Tuşları (← →) veya Space Tuşunu Kullanabilirsiniz</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 2: PROBLEM VE İHTİYAÇ ==================== -->
+    <div class="slide flex flex-col justify-between" id="slide-2">
+      <!-- Top header -->
+      <div class="flex justify-between items-center w-full pt-4">
+        <span class="font-outfit font-bold text-white flex items-center gap-2"><i class="fa-solid fa-circle-question text-brand-400"></i> Problem ve Fırsat</span>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Slayt 02 / 08</span>
+      </div>
+
+      <!-- Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 my-auto items-center max-w-6xl mx-auto w-full">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold uppercase tracking-wider">
+            Mevcut Durum
+          </div>
+          <h2 class="font-outfit text-4xl md:text-5xl font-extrabold tracking-tight">
+            Video Odaklı Eğitimde <br>
+            <span class="text-rose-400">Zaman Kaybı ve Pasiflik</span>
+          </h2>
+          <p class="text-slate-400 text-base md:text-lg leading-relaxed font-light">
+            Çevrimiçi eğitim videolarının ve ders kayıtlarının sayısı katlanarak artıyor. Ancak öğrenciler ve profesyoneller bu içeriklerden verim almakta zorlanıyor:
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- Pain point 1 -->
+            <div class="flex items-start gap-4">
+              <div class="mt-1 p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400">
+                <i class="fa-solid fa-hourglass-half"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-200">Verimsiz Zaman Tüketimi</h4>
+                <p class="text-sm text-slate-400">Önemli 5 dakikalık bir bilgiyi bulmak için 1 saatlik bir videonun tamamını izlemek veya ileri sarmak zorunda kalmak.</p>
+              </div>
+            </div>
+            <!-- Pain point 2 -->
+            <div class="flex items-start gap-4">
+              <div class="mt-1 p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-200">Pasif İzleme ve Odak Kaybı</h4>
+                <p class="text-sm text-slate-400">Ortalama insan odaklanma süresi 6-8 dakikadır. Aktif katılım (active recall) olmadan izlenen videolar hızlıca unutulur.</p>
+              </div>
+            </div>
+            <!-- Pain point 3 -->
+            <div class="flex items-start gap-4">
+              <div class="mt-1 p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-200">Değerlendirme ve Not Eksikliği</h4>
+                <p class="text-sm text-slate-400">Videodaki bilgilerin ne kadarının öğrenildiğini anında test edecek veya hızlı tekrar yapacak yapılandırılmış materyal olmaması.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Stats Card (Right Column) -->
+        <div class="glass-panel rounded-3xl p-8 space-y-6 relative overflow-hidden border-rose-500/10">
+          <div class="absolute top-[-20%] right-[-20%] w-60 h-60 bg-rose-500/5 rounded-full filter blur-2xl pointer-events-none"></div>
+          
+          <h3 class="font-outfit font-bold text-xl text-slate-200 border-b border-white/5 pb-4 flex items-center gap-2">
+            <i class="fa-solid fa-chart-line text-rose-400"></i> Eğitim Analitiği Gerçekleri
+          </h3>
+          
+          <div class="grid grid-cols-2 gap-6">
+            <div class="space-y-2 p-4 rounded-2xl bg-white/5 border border-white/5">
+              <div class="text-4xl font-extrabold text-rose-400 font-outfit">%82</div>
+              <p class="text-xs text-slate-400">Video izlerken 10. dakikadan sonra dikkatini kaybedenlerin oranı.</p>
+            </div>
+            
+            <div class="space-y-2 p-4 rounded-2xl bg-white/5 border border-white/5">
+              <div class="text-4xl font-extrabold text-rose-400 font-outfit">1/12</div>
+              <p class="text-xs text-slate-400">Sözlü anlatımın yazılı nota göre bilgiyi akılda tutma oranı (daha düşük).</p>
+            </div>
+
+            <div class="space-y-2 p-4 rounded-2xl bg-white/5 border border-white/5">
+              <div class="text-4xl font-extrabold text-brand-400 font-outfit">4.5 Kat</div>
+              <p class="text-xs text-slate-400">İnteraktif test çözerek (aktif hatırlama) öğrenenlerin akılda kalıcılık artışı.</p>
+            </div>
+
+            <div class="space-y-2 p-4 rounded-2xl bg-white/5 border border-white/5">
+              <div class="text-4xl font-extrabold text-brand-400 font-outfit">Saniyeler</div>
+              <p class="text-xs text-slate-400">Yapay zeka ile 1 saatlik dersin çalışma materyaline dönüştürülme süresi.</p>
+            </div>
+          </div>
+
+          <div class="p-4 bg-brand-500/10 border border-brand-500/20 rounded-2xl text-xs text-brand-300 flex items-center gap-3">
+            <i class="fa-solid fa-lightbulb text-lg"></i>
+            <span><strong>Fırsat:</strong> Medya dosyalarını saniyeler içinde analiz edip öğrenciyi aktif konuma getiren yapay zeka entegrasyonu sağlamak.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>AI EdTech Platform</span>
+        <span>Yön Tuşları ile İlerleyin</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 3: ÇÖZÜM ==================== -->
+    <div class="slide flex flex-col justify-between" id="slide-3">
+      <!-- Top header -->
+      <div class="flex justify-between items-center w-full pt-4">
+        <span class="font-outfit font-bold text-white flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-brand-400"></i> Akıllı Çözüm</span>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Slayt 03 / 08</span>
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-col my-auto space-y-8 max-w-6xl mx-auto w-full">
+        <div class="text-center space-y-3 max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold uppercase tracking-wider">
+            Yenilikçi Yaklaşım
+          </div>
+          <h2 class="font-outfit text-4xl md:text-5xl font-extrabold tracking-tight">
+            Pasif Videolardan <br>
+            <span class="bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">Aktif ve Yapılandırılmış Öğrenmeye</span>
+          </h2>
+          <p class="text-slate-400 text-sm md:text-base max-w-2xl mx-auto font-light">
+            Platformumuz, yüklenen herhangi bir ses veya video dosyasını karmaşık süreçlerden geçirerek doğrudan kullanıma hazır, zengin eğitim modüllerine çevirir.
+          </p>
+        </div>
+
+        <!-- 4 Steps Visual Flow -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pt-4">
+          <!-- Step 1 -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-6 relative flex flex-col justify-between min-h-[220px]">
+            <div class="space-y-3">
+              <div class="h-12 w-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 flex items-center justify-center text-xl font-bold font-outfit">
+                01
+              </div>
+              <h4 class="font-semibold text-lg text-slate-200">Medya Girişi</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Sürükle-bırak Dropzone ile MP4, MP3 veya WAV formatındaki ders veya toplantı kayıtları 500 MB boyuta kadar anında yüklenir.
+              </p>
+            </div>
+            <div class="absolute right-4 bottom-4 text-white/5 text-5xl font-bold"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-6 relative flex flex-col justify-between min-h-[220px]">
+            <div class="space-y-3">
+              <div class="h-12 w-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold font-outfit">
+                02
+              </div>
+              <h4 class="font-semibold text-lg text-slate-200">Whisper STT Analizi</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Yüksek doğruluklu local Whisper modeli, ses dalgalarını kelimesi kelimesine, zaman damgalarıyla (timestamps) birlikte tam metne çevirir.
+              </p>
+            </div>
+            <div class="absolute right-4 bottom-4 text-white/5 text-5xl font-bold"><i class="fa-solid fa-quote-left"></i></div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-6 relative flex flex-col justify-between min-h-[220px]">
+            <div class="space-y-3">
+              <div class="h-12 w-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl font-bold font-outfit">
+                03
+              </div>
+              <h4 class="font-semibold text-lg text-slate-200">Bilişsel Yapılandırma</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                GPT-4o mini, transkripti analiz ederek ana temaları ayırır, anlamsal özet çıkarır ve müfredat yapısında konu başlıkları oluşturur.
+              </p>
+            </div>
+            <div class="absolute right-4 bottom-4 text-white/5 text-5xl font-bold"><i class="fa-solid fa-network-wired"></i></div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="glass-panel glass-panel-hover rounded-2xl p-6 relative flex flex-col justify-between min-h-[220px]">
+            <div class="space-y-3">
+              <div class="h-12 w-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold font-outfit">
+                04
+              </div>
+              <h4 class="font-semibold text-lg text-slate-200">İnteraktif Çıktılar</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Kullanıcıya 3 sekme sunulur: Kısa özet, konu anlatımı (akordiyon menülü) ve bilginin kalıcılığını ölçen açıklayıcı interaktif test.
+              </p>
+            </div>
+            <div class="absolute right-4 bottom-4 text-white/5 text-5xl font-bold"><i class="fa-solid fa-circle-check"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>AI EdTech Platform</span>
+        <span>Yön Tuşları ile İlerleyin</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 4: TEKNİK MİMARİ ==================== -->
+    <div class="slide flex flex-col justify-between" id="slide-4">
+      <!-- Top header -->
+      <div class="flex justify-between items-center w-full pt-4">
+        <span class="font-outfit font-bold text-white flex items-center gap-2"><i class="fa-solid fa-gears text-brand-400"></i> Teknik Mimari</span>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Slayt 04 / 08</span>
+      </div>
+
+      <!-- Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 my-auto max-w-6xl mx-auto w-full items-stretch">
+        <!-- 1. Frontend -->
+        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between border-brand-500/20 relative">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 border-b border-white/5 pb-3">
+              <div class="h-10 w-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-lg">
+                <i class="fa-brands fa-react animate-spin-slow"></i>
+              </div>
+              <div>
+                <h4 class="font-outfit font-bold text-slate-200">Frontend (Arayüz)</h4>
+                <p class="text-xs text-slate-400">Hızlı, Duyarlı ve Modüler SPA</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Kullanıcı etkileşiminin kesintisiz olması için React 18 ve Vite tabanlı tek sayfalık bir yapı tercih edilmiştir.
+            </p>
+            <ul class="space-y-2 pt-2 text-xs text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Tailwind CSS ile minimalist koyu tema</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Custom Dropzone dosya yükleyici</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> Axios tabanlı asenkron durum yönetimi</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> İnteraktif Quiz ve skor paneli arayüzü</li>
+            </ul>
+          </div>
+          <span class="text-[10px] font-mono mt-4 text-brand-300/60 bg-brand-500/5 px-2 py-1 rounded border border-brand-500/10 self-start">React + Vite + Tailwind</span>
+        </div>
+
+        <!-- 2. Backend Gateway -->
+        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between border-purple-500/20 relative">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 border-b border-white/5 pb-3">
+              <div class="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <h4 class="font-outfit font-bold text-slate-200">Backend Gateway (API)</h4>
+                <p class="text-xs text-slate-400">Yüksek Performanslı FastAPI Asenkron Sunucu</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Medya dosyalarının işlenmesi ve API isteklerinin eşzamanlı/asenkron yönetimi için FastAPI kullanılmıştır.
+            </p>
+            <ul class="space-y-2 pt-2 text-xs text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Python Asenkron programlama (`async/await`)</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Uvicorn ASGI yüksek performanslı sunucu</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Gelişmiş CORS ve Hata Yakalama katmanı</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Swagger & Redoc entegre dökümantasyon</li>
+            </ul>
+          </div>
+          <span class="text-[10px] font-mono mt-4 text-purple-300/60 bg-purple-500/5 px-2 py-1 rounded border border-purple-500/10 self-start">FastAPI + Python + Pydantic</span>
+        </div>
+
+        <!-- 3. AI Engine -->
+        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between border-emerald-500/20 relative">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 border-b border-white/5 pb-3">
+              <div class="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <h4 class="font-outfit font-bold text-slate-200">AI Core & Medya İşleme</h4>
+                <p class="text-xs text-slate-400">Yapay Zeka ve Transkripsiyon Motoru</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Ham medyanın dönüştürülmesi ve bilişsel yeteneklerle yapılandırılması için gelişmiş kütüphaneler entegre edilmiştir.
+            </p>
+            <ul class="space-y-2 pt-2 text-xs text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>FFmpeg:</strong> Ham videodan kayıpsız ses ayıklama</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>faster-whisper:</strong> Lokalde çok hızlı STT dönüşümü</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>GPT-4o mini:</strong> Akıllı özet ve JSON formatlı Quiz</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> <strong>Pydantic:</strong> OpenAI Structured JSON veri doğrulama</li>
+            </ul>
+          </div>
+          <span class="text-[10px] font-mono mt-4 text-emerald-300/60 bg-emerald-500/5 px-2 py-1 rounded border border-emerald-500/10 self-start">FFmpeg + Whisper + GPT-4o mini</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>AI EdTech Platform</span>
+        <span>Yön Tuşları ile İlerleyin</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 5: İNTERAKTİF DEMO & ÖZELLİKLER ==================== -->
+    <div class="slide flex flex-col justify-between" id="slide-5">
+      <!-- Top header -->
+      <div class="flex justify-between items-center w-full pt-2">
+        <span class="font-outfit font-bold text-white flex items-center gap-2"><i class="fa-solid fa-laptop-code text-brand-400"></i> Proje Özellikleri & İnteraktif Demo</span>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Slayt 05 / 08</span>
+      </div>
+
+      <!-- Content -->
+      <div class="my-auto max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2">
+        <!-- Sidebar features explanation (Col 4) -->
+        <div class="lg:col-span-4 flex flex-col justify-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold uppercase tracking-wider self-start">
+            Canlı Demo Deneyimi
+          </div>
+          <h3 class="font-outfit text-3xl font-extrabold tracking-tight text-white leading-tight">
+            Arayüzü ve Çıktıları <br>
+            <span class="bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">Burada Deneyimleyin</span>
+          </h3>
+          <p class="text-xs text-slate-400 leading-relaxed font-light">
+            Sağ taraftaki etkileşimli kartta projenin 3 temel aşamasını görebilirsiniz: Dosya yükleme simülasyonu, ders özeti, konu anlatımı ve interaktif quiz.
+          </p>
+          <div class="space-y-2 text-xs text-slate-400">
+            <p class="flex items-center gap-2"><i class="fa-solid fa-circle-play text-brand-400"></i> <strong>1. Adım:</strong> Dropzone alanına tıklayarak yüklemeyi başlatın.</p>
+            <p class="flex items-center gap-2"><i class="fa-solid fa-eye text-brand-400"></i> <strong>2. Adım:</strong> Üretilen sekmeleri gezerek içerikleri inceleyin.</p>
+            <p class="flex items-center gap-2"><i class="fa-solid fa-clipboard-question text-brand-400"></i> <strong>3. Adım:</strong> Quiz sekmesinde gerçek bir testi çözüp puan alın!</p>
+          </div>
+        </div>
+
+        <!-- The Interactive Widget (Col 8) -->
+        <div class="lg:col-span-8 glass-panel rounded-2xl border-white/10 p-6 flex flex-col justify-between min-h-[460px] relative overflow-hidden">
+          
+          <!-- Simulated Tabs -->
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+            <div class="flex gap-2" id="demo-tabs">
+              <button onclick="switchDemoTab('upload')" id="tab-btn-upload" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/10 text-white">
+                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Dosya Yükleme
+              </button>
+              <button onclick="switchDemoTab('summary')" id="tab-btn-summary" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-white/5 opacity-50 cursor-not-allowed" disabled>
+                <i class="fa-solid fa-file-text mr-1"></i> Kısa Özet
+              </button>
+              <button onclick="switchDemoTab('lecture')" id="tab-btn-lecture" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-white/5 opacity-50 cursor-not-allowed" disabled>
+                <i class="fa-solid fa-book-open mr-1"></i> Konu Anlatımı
+              </button>
+              <button onclick="switchDemoTab('quiz')" id="tab-btn-quiz" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-white/5 opacity-50 cursor-not-allowed" disabled>
+                <i class="fa-solid fa-list-check mr-1"></i> İnteraktif Test
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: UPLOAD -->
+          <div id="demo-content-upload" class="flex-1 flex flex-col justify-center items-center text-center py-6">
+            
+            <div id="dropzone-box" onclick="startDemoUploadSim()" class="w-full max-w-md border-2 border-dashed border-white/20 hover:border-brand-500/50 hover:bg-white/5 rounded-2xl p-8 cursor-pointer transition-all flex flex-col items-center justify-center space-y-4">
+              <div class="h-14 w-14 rounded-full bg-brand-500/10 text-brand-400 flex items-center justify-center text-2xl" id="upload-icon-container">
+                <i class="fa-solid fa-cloud-arrow-up" id="upload-main-icon"></i>
+              </div>
+              <div id="upload-text-container">
+                <h5 class="font-bold text-sm text-slate-200">Video veya Ses Dosyası Sürükleyin veya Seçin</h5>
+                <p class="text-xs text-slate-400 mt-1">Simülasyonu başlatmak için buraya tıklayın</p>
+                <p class="text-[10px] text-slate-500 mt-2">Desteklenenler: MP4, MP3, WAV (Maks: 500MB)</p>
+              </div>
+            </div>
+
+            <!-- Upload progress container (Hidden initially) -->
+            <div id="upload-progress-box" class="w-full max-w-md space-y-4 hidden text-left p-6 bg-white/5 rounded-2xl border border-white/10">
+              <div class="flex justify-between items-center text-xs">
+                <span class="font-semibold text-slate-300" id="progress-status-title">Dosya yükleniyor...</span>
+                <span class="font-bold text-brand-400" id="progress-status-percentage">0%</span>
+              </div>
+              <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden">
+                <div id="progress-bar-fill" class="bg-gradient-to-r from-brand-500 to-purple-500 h-full w-0 transition-all duration-300"></div>
+              </div>
+              <div class="flex flex-col gap-2 pt-2 border-t border-white/5 text-[10px] text-slate-400">
+                <div class="flex items-center gap-2" id="sim-step-1">
+                  <i class="fa-solid fa-circle-notch animate-spin text-brand-400" id="sim-icon-1"></i>
+                  <span>FFmpeg ile ses kanalı ayrıştırılıyor</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50" id="sim-step-2">
+                  <i class="fa-solid fa-circle text-[8px]" id="sim-icon-2"></i>
+                  <span>Whisper-base ile ses metne (STT) dönüştürülüyor</span>
+                </div>
+                <div class="flex items-center gap-2 opacity-50" id="sim-step-3">
+                  <i class="fa-solid fa-circle text-[8px]" id="sim-icon-3"></i>
+                  <span>GPT-4o mini ile akıllı özet ve test üretiliyor</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB CONTENT: SUMMARY (Hidden initially) -->
+          <div id="demo-content-summary" class="flex-1 flex flex-col justify-between space-y-4 hidden py-2">
+            <div class="space-y-3">
+              <div class="flex items-center gap-2.5 text-xs text-brand-400 font-semibold bg-brand-500/10 px-3 py-1 rounded-full self-start w-fit">
+                <i class="fa-solid fa-lightbulb"></i> AI Kısa Özet
+              </div>
+              <h4 class="font-outfit font-bold text-lg text-slate-200">Yapay Zeka ve Makine Öğrenimine Giriş</h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-light">
+                Bu derste, yapay zekanın tarihsel gelişimi, makine öğrenmesi ve derin öğrenme arasındaki farklar temel seviyede ele alınmıştır. Bilgisayarların verilerden öğrenerek tahminlerde bulunma yeteneği ve bu yeteneğin günümüzdeki uygulama alanları (ses tanıma, doğal dil işleme) incelenmiştir.
+              </p>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-3 border-t border-white/5 pt-4">
+              <div class="p-3 bg-white/5 rounded-xl border border-white/5 text-center">
+                <div class="text-xs font-semibold text-slate-400">Toplam Süre</div>
+                <div class="text-sm font-bold text-white mt-1">45 Dakika</div>
+              </div>
+              <div class="p-3 bg-white/5 rounded-xl border border-white/5 text-center">
+                <div class="text-xs font-semibold text-slate-400">Kelime Sayısı</div>
+                <div class="text-sm font-bold text-white mt-1">6,420 Kelime</div>
+              </div>
+              <div class="p-3 bg-white/5 rounded-xl border border-white/5 text-center">
+                <div class="text-xs font-semibold text-slate-400">Zorluk Seviyesi</div>
+                <div class="text-sm font-bold text-emerald-400 mt-1">Başlangıç</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: LECTURE (Hidden initially) -->
+          <div id="demo-content-lecture" class="flex-1 flex flex-col justify-between hidden py-1">
+            <div class="flex items-center gap-2.5 text-xs text-purple-400 font-semibold bg-purple-500/10 px-3 py-1 rounded-full w-fit mb-3">
+              <i class="fa-solid fa-book-open"></i> Yapılandırılmış Konu Anlatımı
+            </div>
+            
+            <div class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1 max-h-[220px]">
+              <!-- Accordion item 1 -->
+              <div class="bg-white/5 border border-white/5 rounded-xl overflow-hidden">
+                <button onclick="toggleDemoAccordion(1)" class="w-full px-4 py-3 flex justify-between items-center hover:bg-white/10 transition-colors text-left text-xs font-semibold text-slate-200">
+                  <span>1. Bölüm: Yapay Zeka Nedir?</span>
+                  <i class="fa-solid fa-chevron-down text-purple-400 text-[10px]" id="accordion-arrow-1"></i>
+                </button>
+                <div id="accordion-content-1" class="px-4 pb-3 pt-1 text-[11px] text-slate-400 leading-relaxed border-t border-white/5">
+                  Yapay zeka (Artificial Intelligence), bilgisayarların insan benzeri zeka gerektiren görevleri yerine getirme yeteneğidir. Problem çözme, öğrenme, planlama ve dili anlama gibi yetenekleri kapsar.
+                </div>
+              </div>
+              
+              <!-- Accordion item 2 -->
+              <div class="bg-white/5 border border-white/5 rounded-xl overflow-hidden">
+                <button onclick="toggleDemoAccordion(2)" class="w-full px-4 py-3 flex justify-between items-center hover:bg-white/10 transition-colors text-left text-xs font-semibold text-slate-200">
+                  <span>2. Bölüm: Makine Öğrenmesi (ML) Nedir?</span>
+                  <i class="fa-solid fa-chevron-right text-purple-400 text-[10px]" id="accordion-arrow-2"></i>
+                </button>
+                <div id="accordion-content-2" class="px-4 pb-3 pt-1 text-[11px] text-slate-400 leading-relaxed border-t border-white/5 hidden">
+                  Makine Öğrenmesi (Machine Learning), algoritmaların verilere dayalı olarak açıkça programlanmadan öğrenmesini sağlayan yapay zeka alt dalıdır. Deneyim kazandıkça performansını iyileştirir.
+                </div>
+              </div>
+
+              <!-- Accordion item 3 -->
+              <div class="bg-white/5 border border-white/5 rounded-xl overflow-hidden">
+                <button onclick="toggleDemoAccordion(3)" class="w-full px-4 py-3 flex justify-between items-center hover:bg-white/10 transition-colors text-left text-xs font-semibold text-slate-200">
+                  <span>3. Bölüm: Derin Öğrenme ve Yapay Sinir Ağları</span>
+                  <i class="fa-solid fa-chevron-right text-purple-400 text-[10px]" id="accordion-arrow-3"></i>
+                </button>
+                <div id="accordion-content-3" class="px-4 pb-3 pt-1 text-[11px] text-slate-400 leading-relaxed border-t border-white/5 hidden">
+                  Derin Öğrenme (Deep Learning), insan beynindeki nöronların çalışma şeklinden esinlenen çok katmanlı yapay sinir ağlarını (Artificial Neural Networks) kullanan gelişmiş bir makine öğrenmesi tekniğidir.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: QUIZ (Hidden initially) -->
+          <div id="demo-content-quiz" class="flex-1 flex flex-col justify-between hidden py-1">
+            <!-- Header of Quiz -->
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-amber-400 font-semibold bg-amber-500/10 px-3 py-1 rounded-full flex items-center gap-1.5">
+                <i class="fa-solid fa-list-check"></i> İnteraktif Değerlendirme Testi
+              </span>
+              <span class="text-[10px] font-semibold text-slate-400" id="quiz-question-counter">Soru 1 / 3</span>
+            </div>
+
+            <!-- Quiz Main Box -->
+            <div id="quiz-main-container" class="flex-1 flex flex-col justify-between">
+              
+              <!-- Question Content -->
+              <div class="space-y-3 my-auto">
+                <h5 class="text-xs md:text-sm font-semibold text-slate-200" id="quiz-question-text">
+                  Yapay zeka tabanlı eğitim platformumuzda ses tanıma (STT) işlemi için hangi kütüphane kullanılmaktadır?
+                </h5>
+                
+                <!-- Options Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2" id="quiz-options-container">
+                  <button onclick="checkQuizAnswer('A')" id="option-btn-A" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-left text-xs transition-colors flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-white/5 flex items-center justify-center font-bold text-[10px] text-slate-400">A</span>
+                    <span>Google Speech API</span>
+                  </button>
+                  <button onclick="checkQuizAnswer('B')" id="option-btn-B" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-left text-xs transition-colors flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-white/5 flex items-center justify-center font-bold text-[10px] text-slate-400">B</span>
+                    <span>OpenAI Whisper (faster-whisper)</span>
+                  </button>
+                  <button onclick="checkQuizAnswer('C')" id="option-btn-C" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-left text-xs transition-colors flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-white/5 flex items-center justify-center font-bold text-[10px] text-slate-400">C</span>
+                    <span>CMU Sphinx</span>
+                  </button>
+                  <button onclick="checkQuizAnswer('D')" id="option-btn-D" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-left text-xs transition-colors flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-white/5 flex items-center justify-center font-bold text-[10px] text-slate-400">D</span>
+                    <span>DeepSpeech</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Explanation & Next Button (Hidden initially) -->
+              <div id="quiz-feedback-box" class="mt-4 pt-3 border-t border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3 hidden">
+                <p class="text-[10px] text-slate-400 max-w-md leading-relaxed flex items-start gap-1.5">
+                  <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
+                  <span id="quiz-explanation-text">Açıklama: faster-whisper, OpenAI'ın Whisper modelini C++ ile baştan yazarak 4 kat daha hızlı çalıştıran gelişmiş bir kütüphanedir.</span>
+                </p>
+                <button onclick="nextQuizQuestion()" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-semibold text-xs rounded-xl transition-all self-end flex items-center gap-1.5">
+                  Sonraki Soru <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Quiz Result View (Hidden initially) -->
+            <div id="quiz-result-container" class="flex-1 flex flex-col justify-center items-center text-center hidden py-4">
+              <div class="h-16 w-16 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-3xl mb-3">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <h5 class="font-outfit font-bold text-lg text-slate-200">Tebrikler! Testi Tamamladınız</h5>
+              <p class="text-xs text-slate-400 mt-1" id="quiz-final-score-text">Skorunuz: 3 / 3 (100% Doğruluk)</p>
+              
+              <button onclick="restartDemoQuiz()" class="mt-4 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-semibold text-slate-200 transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i> Yeniden Başlat
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Bottom Help Hint -->
+          <div class="text-[9px] text-slate-500 border-t border-white/5 pt-2 mt-4 text-right flex justify-between items-center">
+            <span>Durum: Hazır</span>
+            <span>Tam proje arayüzüne sadık kalınmıştır</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>AI EdTech Platform</span>
+        <span>Yön Tuşları ile İlerleyin</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 6: API VE ENTEGRASYON ==================== -->
+    <div class="slide flex flex-col justify-between" id="slide-6">
+      <!-- Top header -->
+      <div class="flex justify-between items-center w-full pt-4">
+        <span class="font-outfit font-bold text-white flex items-center gap-2"><i class="fa-solid fa-code text-brand-400"></i> API ve Kod Mimarisi</span>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Slayt 06 / 08</span>
+      </div>
+
+      <!-- Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 my-auto max-w-6xl mx-auto w-full items-stretch">
+        <!-- Text details (Col 5) -->
+        <div class="lg:col-span-5 flex flex-col justify-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold uppercase tracking-wider self-start">
+            Temiz Kod ve Standartlar
+          </div>
+          <h3 class="font-outfit text-3xl font-extrabold tracking-tight text-white leading-tight">
+            Yapılandırılmış ve <br>
+            <span class="bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">Güvenli Veri Akışı</span>
+          </h3>
+          <p class="text-xs md:text-sm text-slate-400 leading-relaxed font-light">
+            FastAPI backend, Pydantic şemalarını kullanarak OpenAI API'sinden gelen JSON verisini sıkı doğrulamalardan geçirir. Bu sayede frontend'e her zaman tutarlı veri iletilir.
+          </p>
+
+          <div class="space-y-3 text-xs text-slate-300">
+            <div class="flex items-center gap-2">
+              <div class="h-6 w-6 rounded bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-check text-[10px]"></i></div>
+              <span><strong>Maksimum Boyut:</strong> 500 MB Dosya Yükleme Sınırı</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="h-6 w-6 rounded bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-check text-[10px]"></i></div>
+              <span><strong>Hata Toleransı:</strong> Boş sesler ve API kesintileri için özel `try-except` blokları</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="h-6 w-6 rounded bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-check text-[10px]"></i></div>
+              <span><strong>Swagger Dökümanı:</strong> `/docs` altında otomatik şema tanımları</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive IDE Code block (Col 7) -->
+        <div class="lg:col-span-7 glass-panel rounded-2xl border-white/10 p-5 flex flex-col justify-between relative overflow-hidden font-mono min-h-[380px]">
+          <!-- IDE Header -->
+          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+              <span class="text-xs text-slate-400 ml-2">backend/main.py (FastAPI)</span>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-white/5 text-slate-400">Python</span>
+          </div>
+
+          <!-- Code Content -->
+          <div class="flex-1 overflow-x-auto text-[11px] leading-relaxed text-slate-300 custom-scroll py-2">
+            <span class="text-purple-400">@app</span>.<span class="text-blue-400">post</span>(<span class="text-green-300">"/api/upload"</span>, response_model=ProcessResponse)
+            <br>
+            <span class="text-purple-400">async def</span> <span class="text-blue-400">upload_media</span>(file: UploadFile = File(...)):
+            <div class="pl-4 text-slate-400">
+              <span class="text-slate-500"># 1. Dosya doğrulamaları (MP4, MP3, WAV ve Boyut kontrolü)</span><br>
+              <span class="text-purple-400">if not</span> file.filename.<span class="text-blue-400">endswith</span>((<span class="text-green-300">".mp4"</span>, <span class="text-green-300">".mp3"</span>, <span class="text-green-300">".wav"</span>)):
+              <div class="pl-4">
+                <span class="text-purple-400">raise</span> HTTPException(status_code=<span class="text-amber-400">400</span>, detail=<span class="text-green-300">"Uyumsuz format!"</span>)
+              </div>
+              
+              <span class="text-slate-500"># 2. FFmpeg ile Ses Ayıklama (Videonun sesini alma)</span><br>
+              audio_path = <span class="text-blue-400">extract_audio</span>(temp_file_path)<br><br>
+              
+              <span class="text-slate-500"># 3. Whisper ile Metne Çevirme (Speech-to-Text)</span><br>
+              transcript = <span class="text-blue-400">transcribe_audio</span>(audio_path)<br><br>
+              
+              <span class="text-slate-500"># 4. GPT-4o mini ile Yapılandırılmış JSON Üretimi</span><br>
+              ai_outputs = <span class="text-blue-400">generate_structured_materials</span>(transcript)<br><br>
+              
+              <span class="text-purple-400">return</span> {
+              <div class="pl-4">
+                <span class="text-green-300">"transcript"</span>: transcript,<br>
+                <span class="text-green-300">"summary"</span>: ai_outputs.summary,<br>
+                <span class="text-green-300">"lecture_notes"</span>: ai_outputs.lecture_notes,<br>
+                <span class="text-green-300">"quiz"</span>: ai_outputs.quiz
+              </div>
+              }
+            </div>
+          </div>
+
+          <!-- JSON Schema tab preview -->
+          <div class="border-t border-white/5 pt-3 mt-3 flex justify-between items-center text-[10px] text-slate-500">
+            <span>Girdi: Multipart/form-data</span>
+            <span>Çıktı Şeması: <strong class="text-brand-400">ProcessResponse (Pydantic Model)</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>AI EdTech Platform</span>
+        <span>Yön Tuşları ile İlerleyin</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 7: GELECEK VİZYONU & YOL HARİTASI ==================== -->
+    <div class="slide flex flex-col justify-between" id="slide-7">
+      <!-- Top header -->
+      <div class="flex justify-between items-center w-full pt-4">
+        <span class="font-outfit font-bold text-white flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-brand-400"></i> Yol Haritası ve Vizyon</span>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Slayt 07 / 08</span>
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-col my-auto space-y-12 max-w-6xl mx-auto w-full">
+        <div class="text-center space-y-3 max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold uppercase tracking-wider">
+            Gelişim Yolculuğu
+          </div>
+          <h2 class="font-outfit text-4xl md:text-5xl font-extrabold tracking-tight">
+            Eğitimde Yapay Zekanın <br>
+            <span class="bg-gradient-to-r from-purple-400 to-brand-400 bg-clip-text text-transparent">Geleceğine Yolculuk</span>
+          </h2>
+          <p class="text-slate-400 text-sm md:text-base font-light">
+            Platformumuzu sadece bir transkript ve özet aracı olmaktan çıkarıp, tam kapsamlı bir yapay zeka öğretmenine dönüştürmeyi hedefliyoruz.
+          </p>
+        </div>
+
+        <!-- Roadmap Timeline Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <!-- Connector line (Hidden on mobile) -->
+          <div class="hidden md:block absolute top-[28px] left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-brand-600 via-purple-600 to-slate-800 z-0"></div>
+
+          <!-- Phase 1 -->
+          <div class="glass-panel rounded-2xl p-6 relative z-10 flex flex-col space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="h-10 w-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm">
+                1
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase">Tamamlandı</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-200">Temel Mimari & STT</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              React + FastAPI altyapısının kurulması. Whisper-base yerel STT motoru ile seslerin yazıya çevrilmesi ve GPT-4o mini ile yapılandırılmış JSON çıktılarının (Özet, Konu, Test) entegrasyonu.
+            </p>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="glass-panel rounded-2xl p-6 relative z-10 border-purple-500/20 flex flex-col space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="h-10 w-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-sm">
+                2
+              </div>
+              <span class="px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 text-[10px] font-bold uppercase">Yakında</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-200">GPU Entegrasyonu & Export</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Whisper'ın GPU/CUDA hızlandırma desteği ile transkripsiyon süresinin 5 kat kısaltılması. Üretilen konu anlatımı ve testlerin PDF/Markdown olarak dışa aktarılabilmesi. YouTube video link desteği.
+            </p>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="glass-panel rounded-2xl p-6 relative z-10 border-slate-700/50 flex flex-col space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="h-10 w-10 rounded-full bg-slate-800 text-slate-400 border border-slate-700 flex items-center justify-center font-bold text-sm">
+                3
+              </div>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold uppercase">Gelecek</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-200">Sesli Quiz & Kişiselleştirme</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Konuşarak cevaplanan interaktif sesli quiz desteği. Yapay zeka öğretmen karakterleri ile sesli sohbet. Öğrencinin test performansına göre eksik olduğu konuları belirleyen akıllı öneri motoru.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>AI EdTech Platform</span>
+        <span>Yön Tuşları ile İlerleyin</span>
+      </div>
+    </div>
+
+
+    <!-- ==================== SLIDE 8: KAPANIŞ & SORU-CEVAP ==================== -->
+    <div class="slide flex flex-col justify-between" id="slide-8">
+      <!-- Top header -->
+      <div class="flex justify-between items-center w-full pt-4">
+        <span class="font-outfit font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-brand-400"></i> Teşekkürler</span>
+        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400">Slayt 08 / 08</span>
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-col items-center text-center my-auto max-w-4xl mx-auto space-y-8">
+        <div class="h-20 w-20 rounded-3xl bg-gradient-to-tr from-brand-600 to-purple-600 flex items-center justify-center shadow-2xl shadow-brand-500/35 animate-float">
+          <i class="fa-solid fa-graduation-cap text-4xl text-white"></i>
+        </div>
+
+        <h1 class="font-outfit text-5xl md:text-6xl font-extrabold tracking-tight">
+          Dinlediğiniz İçin <br>
+          <span class="bg-gradient-to-r from-brand-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
+            Teşekkür Ederiz
+          </span>
+        </h1>
+
+        <p class="text-slate-400 text-base md:text-lg max-w-xl font-light leading-relaxed">
+          Yapay zeka ile eğitim süreçlerini verimli hale getiren AI EdTech projemiz hakkında sormak istediğiniz soruları yanıtlamaktan memnuniyet duyarız.
+        </p>
+
+        <!-- Social / Repo Link Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 max-w-md w-full">
+          <a href="#" class="glass-panel glass-panel-hover rounded-xl p-4 flex items-center gap-3 justify-center text-xs font-semibold hover:text-brand-400">
+            <i class="fa-brands fa-github text-lg text-white"></i>
+            <span>GitHub Deposu</span>
+          </a>
+          <a href="http://localhost:5173" target="_blank" class="glass-panel glass-panel-hover rounded-xl p-4 flex items-center gap-3 justify-center text-xs font-semibold hover:text-brand-400">
+            <i class="fa-solid fa-square-arrow-up-right text-lg text-white"></i>
+            <span>Yerel Uygulamayı Aç (5173)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex justify-between items-center w-full pb-4 text-xs text-slate-500 border-t border-white/5 pt-4">
+        <span>AI EdTech Platform</span>
+        <span>Sunum Sonu</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PERSISTENT ON-SCREEN NAVIGATION CONTROLS -->
+  <div class="fixed bottom-6 right-6 md:bottom-8 md:right-12 z-50 flex items-center gap-4">
+    <!-- Prev Button -->
+    <button onclick="changeSlide(-1)" class="h-10 w-10 md:h-12 md:w-12 rounded-full glass-panel hover:bg-white/10 hover:border-brand-500/50 flex items-center justify-center text-slate-300 hover:text-white transition-all active:scale-95" id="nav-btn-prev">
+      <i class="fa-solid fa-chevron-left text-sm"></i>
+    </button>
+    
+    <!-- Slide Indicator Text -->
+    <div class="text-xs font-bold text-slate-400 font-outfit min-w-[50px] text-center" id="global-slide-counter">
+      1 / 8
+    </div>
+
+    <!-- Next Button -->
+    <button onclick="changeSlide(1)" class="h-10 w-10 md:h-12 md:w-12 rounded-full bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 transition-all active:scale-95" id="nav-btn-next">
+      <i class="fa-solid fa-chevron-right text-sm"></i>
+    </button>
+  </div>
+
+  <!-- PERSISTENT BOTTOM PROGRESS BAR -->
+  <div class="fixed bottom-0 left-0 h-1 bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-600 transition-all duration-300 z-50" id="global-progress-bar" style="width: 12.5%;"></div>
+
+  <!-- TOP RIGHT SCREEN UTILITIES -->
+  <div class="fixed top-6 right-6 md:top-8 md:right-12 z-50 flex items-center gap-3">
+    <!-- Slide Index Dropdown menu toggle -->
+    <div class="relative">
+      <button onclick="toggleIndexDropdown()" class="px-3 py-2 rounded-xl glass-panel hover:bg-white/10 hover:border-brand-500/50 text-xs text-slate-300 hover:text-white transition-all flex items-center gap-2">
+        <i class="fa-solid fa-list-ul"></i>
+        <span class="hidden md:inline font-semibold">İçindekiler</span>
+      </button>
+      <!-- Dropdown items -->
+      <div id="index-dropdown" class="absolute right-0 mt-2 w-56 rounded-xl glass-panel p-2 shadow-2xl space-y-1 hidden z-50 border border-white/10">
+        <button onclick="jumpToSlide(1)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-brand-300 font-bold"><span class="w-4">01</span> Giriş</button>
+        <button onclick="jumpToSlide(2)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-slate-300"><span class="w-4">02</span> Problem ve İhtiyaç</button>
+        <button onclick="jumpToSlide(3)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-slate-300"><span class="w-4">03</span> Akıllı Çözüm</button>
+        <button onclick="jumpToSlide(4)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-slate-300"><span class="w-4">04</span> Teknik Mimari</button>
+        <button onclick="jumpToSlide(5)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-slate-300"><span class="w-4">05</span> İnteraktif Demo</button>
+        <button onclick="jumpToSlide(6)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-slate-300"><span class="w-4">06</span> API & Kod Mimarisi</button>
+        <button onclick="jumpToSlide(7)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-slate-300"><span class="w-4">07</span> Yol Haritası</button>
+        <button onclick="jumpToSlide(8)" class="w-full text-left px-3 py-1.5 rounded-lg text-xs hover:bg-white/10 transition-colors flex items-center gap-2 text-slate-300"><span class="w-4">08</span> Kapanış</button>
+      </div>
+    </div>
+
+    <!-- Fullscreen Toggle Button -->
+    <button onclick="toggleFullscreen()" class="p-2 rounded-xl glass-panel hover:bg-white/10 hover:border-brand-500/50 text-slate-300 hover:text-white transition-all flex items-center justify-center" title="Tam Ekran Yap">
+      <i class="fa-solid fa-expand text-sm" id="fullscreen-icon"></i>
+    </button>
+  </div>
+
+
+  <!-- PRESENTATION JAVASCRIPT ENGINE -->
+  <script>
+    let currentSlideIndex = 1;
+    const totalSlides = 8;
+
+    // Slide switching function
+    function updateSlideDisplay() {
+      // Deactivate all slides
+      const slides = document.querySelectorAll('.slide');
+      slides.forEach(s => s.classList.remove('active'));
+
+      // Activate current slide
+      const activeSlide = document.getElementById(`slide-${currentSlideIndex}`);
+      if (activeSlide) {
+        activeSlide.classList.add('active');
+      }
+
+      // Update counters & progress bar
+      document.getElementById('global-slide-counter').innerText = `${currentSlideIndex} / ${totalSlides}`;
+      document.getElementById('global-progress-bar').style.width = `${(currentSlideIndex / totalSlides) * 100}%`;
+
+      // Update contents list highlighting
+      const indexDropdownBtns = document.querySelectorAll('#index-dropdown button');
+      indexDropdownBtns.forEach((btn, idx) => {
+        if (idx + 1 === currentSlideIndex) {
+          btn.classList.add('text-brand-300', 'font-bold');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('text-brand-300', 'font-bold');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      // Enable/disable navigation buttons at borders
+      const prevBtn = document.getElementById('nav-btn-prev');
+      if (currentSlideIndex === 1) {
+        prevBtn.style.opacity = '0.3';
+        prevBtn.style.pointerEvents = 'none';
+      } else {
+        prevBtn.style.opacity = '1';
+        prevBtn.style.pointerEvents = 'auto';
+      }
+    }
+
+    function changeSlide(direction) {
+      currentSlideIndex += direction;
+      if (currentSlideIndex < 1) currentSlideIndex = 1;
+      if (currentSlideIndex > totalSlides) currentSlideIndex = totalSlides;
+      updateSlideDisplay();
+    }
+
+    function jumpToSlide(index) {
+      currentSlideIndex = index;
+      updateSlideDisplay();
+      document.getElementById('index-dropdown').classList.add('hidden');
+    }
+
+    // Toggle dropdown index
+    function toggleIndexDropdown() {
+      const dropdown = document.getElementById('index-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    // Close index dropdown when clicking outside
+    window.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('index-dropdown');
+      const toggleBtn = dropdown.previousElementSibling;
+      if (!dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    // Keyboard Navigation
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        changeSlide(1);
+        e.preventDefault();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        changeSlide(-1);
+        e.preventDefault();
+      } else if (e.key === 'Home') {
+        jumpToSlide(1);
+        e.preventDefault();
+      } else if (e.key === 'End') {
+        jumpToSlide(totalSlides);
+        e.preventDefault();
+      }
+    });
+
+    // Mobile Swipe Navigation
+    let touchStartX = 0;
+    let touchEndX = 0;
+    window.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+    window.addEventListener('touchend', function(e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+
+    function handleSwipe() {
+      const threshold = 50;
+      if (touchEndX < touchStartX - threshold) {
+        changeSlide(1); // Swipe Left -> Next
+      }
+      if (touchEndX > touchStartX + threshold) {
+        changeSlide(-1); // Swipe Right -> Prev
+      }
+    }
+
+    // Fullscreen API Helper
+    function toggleFullscreen() {
+      const doc = window.document;
+      const docEl = doc.documentElement;
+      const icon = document.getElementById('fullscreen-icon');
+
+      const requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+      const cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+      if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+        requestFullScreen.call(docEl);
+        icon.className = "fa-solid fa-compress text-sm";
+      } else {
+        cancelFullScreen.call(doc);
+        icon.className = "fa-solid fa-expand text-sm";
+      }
+    }
+
+
+    /* ==================== INTERACTIVE DEMO SLIDE (SLIDE 5) LOGIC ==================== */
+    let demoCompleted = false;
+
+    // Interactive Demo Tab Switcher
+    function switchDemoTab(tabName) {
+      // If demo is not completed, don't allow switching to summaries/lectures/quizzes
+      if (!demoCompleted && tabName !== 'upload') return;
+
+      const tabs = ['upload', 'summary', 'lecture', 'quiz'];
+      
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`demo-content-${t}`);
+        
+        if (t === tabName) {
+          btn.classList.add('bg-white/10', 'text-white');
+          btn.classList.remove('text-slate-400');
+          content.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-white/10', 'text-white');
+          btn.classList.add('text-slate-400');
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    // Simulate Dropzone Upload
+    function startDemoUploadSim() {
+      if (demoCompleted) return;
+
+      const dropzoneBox = document.getElementById('dropzone-box');
+      const progressBox = document.getElementById('upload-progress-box');
+      
+      dropzoneBox.classList.add('hidden');
+      progressBox.classList.remove('hidden');
+
+      let percentage = 0;
+      const barFill = document.getElementById('progress-bar-fill');
+      const percentageText = document.getElementById('progress-status-percentage');
+      const statusTitle = document.getElementById('progress-status-title');
+
+      const step1 = document.getElementById('sim-step-1');
+      const step2 = document.getElementById('sim-step-2');
+      const step3 = document.getElementById('sim-step-3');
+      const icon1 = document.getElementById('sim-icon-1');
+      const icon2 = document.getElementById('sim-icon-2');
+      const icon3 = document.getElementById('sim-icon-3');
+
+      // Upload phase: 0% to 100%
+      const interval = setInterval(() => {
+        percentage += 5;
+        if (percentage > 100) {
+          percentage = 100;
+        }
+        barFill.style.width = `${percentage}%`;
+        percentageText.innerText = `${percentage}%`;
+
+        // Change states based on progress
+        if (percentage === 30) {
+          statusTitle.innerText = "FFmpeg ses kanalı ayrıştırılıyor...";
+          icon1.className = "fa-solid fa-circle-notch animate-spin text-yellow-400";
+        }
+        if (percentage === 40) {
+          // Completed step 1
+          icon1.className = "fa-solid fa-circle-check text-emerald-400";
+          step1.classList.remove('opacity-50');
+          
+          // Started step 2
+          step2.classList.remove('opacity-50');
+          icon2.className = "fa-solid fa-circle-notch animate-spin text-purple-400";
+          statusTitle.innerText = "Speech-To-Text (Whisper) işlemi başlatıldı...";
+        }
+        if (percentage === 75) {
+          // Completed step 2
+          icon2.className = "fa-solid fa-circle-check text-emerald-400";
+          
+          // Started step 3
+          step3.classList.remove('opacity-50');
+          icon3.className = "fa-solid fa-circle-notch animate-spin text-blue-400";
+          statusTitle.innerText = "Yapay Zeka (GPT-4o mini) özet ve test hazırlıyor...";
+        }
+
+        if (percentage === 100) {
+          clearInterval(interval);
+          
+          // Completed step 3
+          icon3.className = "fa-solid fa-circle-check text-emerald-400";
+          statusTitle.innerText = "Tebrikler! İşlem başarıyla tamamlandı.";
+          
+          setTimeout(() => {
+            // Unlock all tabs
+            demoCompleted = true;
+            const tabsToUnlock = ['summary', 'lecture', 'quiz'];
+            tabsToUnlock.forEach(t => {
+              const btn = document.getElementById(`tab-btn-${t}`);
+              btn.classList.remove('opacity-50', 'cursor-not-allowed');
+              btn.removeAttribute('disabled');
+            });
+
+            // Automatically switch to summary tab
+            switchDemoTab('summary');
+          }, 800);
+        }
+      }, 150);
+    }
+
+    // Toggle accordion inside lecture notes
+    function toggleDemoAccordion(index) {
+      const activeContent = document.getElementById(`accordion-content-${index}`);
+      const activeArrow = document.getElementById(`accordion-arrow-${index}`);
+      
+      // Close all first
+      for (let i = 1; i <= 3; i++) {
+        const content = document.getElementById(`accordion-content-${i}`);
+        const arrow = document.getElementById(`accordion-arrow-${i}`);
+        if (i !== index) {
+          content.classList.add('hidden');
+          arrow.className = "fa-solid fa-chevron-right text-purple-400 text-[10px]";
+        }
+      }
+
+      // Toggle active one
+      if (activeContent.classList.contains('hidden')) {
+        activeContent.classList.remove('hidden');
+        activeArrow.className = "fa-solid fa-chevron-down text-purple-400 text-[10px]";
+      } else {
+        activeContent.classList.add('hidden');
+        activeArrow.className = "fa-solid fa-chevron-right text-purple-400 text-[10px]";
+      }
+    }
+
+
+    /* INTERACTIVE QUIZ LOGIC FOR DEMO */
+    const quizQuestions = [
+      {
+        question: "Yapay zeka tabanlı eğitim platformumuzda ses tanıma (STT) işlemi için hangi kütüphane kullanılmaktadır?",
+        options: {
+          A: "Google Speech API",
+          B: "OpenAI Whisper (faster-whisper)",
+          C: "CMU Sphinx",
+          D: "DeepSpeech"
+        },
+        correct: "B",
+        explanation: "Açıklama: faster-whisper, OpenAI'ın Whisper modelini C++ ile baştan yazarak 4 kat daha hızlı çalıştıran gelişmiş bir kütüphanedir."
+      },
+      {
+        question: "FastAPI ile OpenAI GPT-4o mini entegrasyonu hangi veri formatında çıktı üretir?",
+        options: {
+          A: "Düz Metin (Plain Text)",
+          B: "XML formatı",
+          C: "Yapılandırılmış JSON formatı",
+          D: "HTML Sayfası"
+        },
+        correct: "C",
+        explanation: "Açıklama: Model, çıktının frontend tarafından kolayca işlenebilmesi için yapılandırılmış JSON (Pydantic şeması) üretir."
+      },
+      {
+        question: "Hangi medya türleri bu platform tarafından doğrudan işlenebilmektedir?",
+        options: {
+          A: "Sadece PDF ve resimler",
+          B: "MP4, MP3 ve WAV dosyaları",
+          C: "Sadece YouTube linkleri",
+          D: "Sadece WAV dosyaları"
+        },
+        correct: "B",
+        explanation: "Açıklama: Sistem, FFmpeg kullanarak MP4 videolarından ses ayıklar, MP3 ve WAV dosyalarını doğrudan Whisper'a gönderir."
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let correctAnswersCount = 0;
+    let answered = false;
+
+    function checkQuizAnswer(selectedOption) {
+      if (answered) return; // Answered already
+      answered = true;
+
+      const currentQ = quizQuestions[currentQuestionIndex];
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      const explanationText = document.getElementById('quiz-explanation-text');
+      
+      // Update explanation text
+      explanationText.innerText = currentQ.explanation;
+      feedbackBox.classList.remove('hidden');
+
+      // Loop options and color code
+      ['A', 'B', 'C', 'D'].forEach(opt => {
+        const btn = document.getElementById(`option-btn-${opt}`);
+        const badge = btn.querySelector('span');
+
+        if (opt === currentQ.correct) {
+          // Highlight correct one in emerald/green
+          btn.classList.add('bg-emerald-500/20', 'border-emerald-500/40', 'text-white');
+          btn.classList.remove('bg-white/5', 'border-white/5', 'hover:bg-white/10');
+          badge.classList.add('bg-emerald-500/30', 'text-emerald-400');
+          badge.innerHTML = '<i class="fa-solid fa-check text-[10px]"></i>';
+        } else if (opt === selectedOption) {
+          // Highlight selected wrong one in rose/red
+          btn.classList.add('bg-rose-500/20', 'border-rose-500/40', 'text-white');
+          btn.classList.remove('bg-white/5', 'border-white/5', 'hover:bg-white/10');
+          badge.classList.add('bg-rose-500/30', 'text-rose-400');
+          badge.innerHTML = '<i class="fa-solid fa-xmark text-[10px]"></i>';
+        } else {
+          // Dim other options
+          btn.style.opacity = '0.5';
+        }
+      });
+
+      if (selectedOption === currentQ.correct) {
+        correctAnswersCount++;
+      }
+    }
+
+    function nextQuizQuestion() {
+      currentQuestionIndex++;
+      answered = false;
+
+      // Hide feedback box
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+
+      if (currentQuestionIndex < quizQuestions.length) {
+        // Load next question
+        const currentQ = quizQuestions[currentQuestionIndex];
+        
+        document.getElementById('quiz-question-counter').innerText = `Soru ${currentQuestionIndex + 1} / ${quizQuestions.length}`;
+        document.getElementById('quiz-question-text').innerText = currentQ.question;
+        
+        // Reset option buttons
+        ['A', 'B', 'C', 'D'].forEach(opt => {
+          const btn = document.getElementById(`option-btn-${opt}`);
+          btn.style.opacity = '1';
+          btn.className = "px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-left text-xs transition-colors flex items-center gap-2";
+          
+          const badge = btn.querySelector('span');
+          badge.className = "w-5 h-5 rounded-md bg-white/5 flex items-center justify-center font-bold text-[10px] text-slate-400";
+          badge.innerText = opt;
+
+          // Set options text
+          const optionTextNode = btn.querySelector('span:nth-child(2)');
+          optionTextNode.innerText = currentQ.options[opt];
+        });
+      } else {
+        // Show result view
+        document.getElementById('quiz-main-container').classList.add('hidden');
+        document.getElementById('quiz-result-container').classList.remove('hidden');
+        document.getElementById('quiz-question-counter').classList.add('hidden');
+        
+        const finalScoreText = document.getElementById('quiz-final-score-text');
+        const pct = Math.round((correctAnswersCount / quizQuestions.length) * 100);
+        finalScoreText.innerText = `Skorunuz: ${correctAnswersCount} / ${quizQuestions.length} (${pct}% Doğruluk)`;
+      }
+    }
+
+    function restartDemoQuiz() {
+      currentQuestionIndex = 0;
+      correctAnswersCount = 0;
+      answered = false;
+
+      document.getElementById('quiz-main-container').classList.remove('hidden');
+      document.getElementById('quiz-result-container').classList.add('hidden');
+      document.getElementById('quiz-question-counter').classList.remove('hidden');
+
+      // Reload first question
+      const currentQ = quizQuestions[0];
+      document.getElementById('quiz-question-counter').innerText = `Soru 1 / 3`;
+      document.getElementById('quiz-question-text').innerText = currentQ.question;
+
+      ['A', 'B', 'C', 'D'].forEach(opt => {
+        const btn = document.getElementById(`option-btn-${opt}`);
+        btn.style.opacity = '1';
+        btn.className = "px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-left text-xs transition-colors flex items-center gap-2";
+        
+        const badge = btn.querySelector('span');
+        badge.className = "w-5 h-5 rounded-md bg-white/5 flex items-center justify-center font-bold text-[10px] text-slate-400";
+        badge.innerText = opt;
+
+        const optionTextNode = btn.querySelector('span:nth-child(2)');
+        optionTextNode.innerText = currentQ.options[opt];
+      });
+    }
+
+    // Initialize layout on startup
+    window.addEventListener('load', function() {
+      updateSlideDisplay();
+    });
+  </script>
+</body>
+</html>
